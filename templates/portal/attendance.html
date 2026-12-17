@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Attendance{% endblock %}
+{% block content %}{% include "portal/_switch.html" %}
+<div class="page-head"><div><h1>Attendance</h1><p>{{ stu.full_name }} · overall <b>{{ summary.overall_attendance }}%</b> (minimum {{ min_att }}%)</p></div></div>
+<div class="grid g2">{{ m.chart(chart_att) }}{{ m.chart(chart_trend) }}</div>
+<div class="card"><h2>By course</h2><div class="table-wrap"><table><tr><th>Course</th><th class="num">Attended</th><th class="num">Classes</th><th>Progress</th><th class="num">%</th></tr>
+{% for r in summary.attendance %}<tr><td>{{ r.course }}</td><td class="num">{{ r.present }}</td><td class="num">{{ r.total }}</td><td>{{ m.bar(r.pct) }}</td>
+<td class="num"><span class="pill {{ 'bad' if r.pct < min_att else 'ok' }}">{{ r.pct }}%</span></td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Recent records</h2><div class="table-wrap"><table><tr><th>Date</th><th>Course</th><th>Status</th></tr>
+{% for r in recent %}<tr><td>{{ r.date }}</td><td>{{ r.course }}</td><td>{{ m.status_pill(r.status) }}</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

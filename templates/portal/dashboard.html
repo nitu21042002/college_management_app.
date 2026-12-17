@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+{% include "portal/_switch.html" %}
+<div class="page-head"><div><h1>{{ 'Welcome, ' ~ stu.full_name if portal=='student' else stu.full_name ~ "'s progress" }}</h1>
+<p>{{ stu.roll_no }} · {{ stu.dept_name }} · Semester {{ stu.semester }}{% if portal=='student' and stu.parent_name %} · Parent: {{ stu.parent_name }}{% endif %}</p></div></div>
+<div class="grid g4" style="margin-bottom:1rem">
+ {{ m.stat('Overall attendance', summary.overall_attendance ~ '%', 'warn' if summary.overall_attendance < min_att else 'good') }}
+ {{ m.stat('Average score', summary.avg_pct ~ '%') }}
+ {{ m.stat('SGPA (credit-weighted)', summary.sgpa) }}
+ {{ m.stat('Fees due', inr(summary.fee_due), 'warn' if summary.fee_due > 0 else 'good') }}
+</div>
+{% if summary.low_attendance %}<div class="flash warning"><b>Attendance alert:</b> below {{ min_att }}% in
+ {% for r in summary.low_attendance %}{{ r.course }} ({{ r.pct }}%){{ ', ' if not loop.last }}{% endfor %}. Students need {{ min_att }}% to sit the final exams.</div>{% endif %}
+<div class="grid g2">{{ m.chart(chart_att) }}{{ m.chart(chart_marks) }}</div>
+<div class="grid g2">
+ <div class="card"><h2>Upcoming assignments</h2>
+  {% for a in due %}<p style="margin:.3rem 0"><b>{{ a.title }}</b> <span class="muted">· {{ a.course }}</span><br><span class="small muted">Due {{ a.due_date }}</span></p>{% else %}<p class="muted">Nothing due.</p>{% endfor %}</div>
+ <div class="card"><h2>Recent teacher remarks</h2>
+  {% for r in remarks %}<p style="margin:.3rem 0">{{ m.status_pill(r.category) }} {{ r.remark }}<br><span class="small muted">{{ r.teacher }} · {{ r.created_on[:10] }}</span></p>{% else %}<p class="muted">No remarks yet.</p>{% endfor %}</div>
+</div>
+<div class="card"><h2>Latest notices</h2>{% for n in notices %}<div class="notice"><h3>{{ n.title }}</h3><p>{{ n.body }}</p><div class="small muted">{{ n.posted_on[:10] }}</div></div>{% else %}<p class="muted">No notices.</p>{% endfor %}</div>
+{% endblock %}

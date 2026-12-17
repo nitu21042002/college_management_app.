@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Student{% endblock %}
+{% block content %}<div class="page-head"><h1>{{ 'Edit student' if sid else 'Add student' }}</h1></div>
+<form method="post" class="card">{{ m.csrf() }}<div class="form-grid">
+<div><label>Full name</label><input name="full_name" value="{{ r.full_name if r else '' }}" required></div>
+{% if not sid %}<div><label>Username</label><input name="username" value="{{ r.username if r else '' }}" required></div><div><label>Password (default student123)</label><input name="password" type="password" minlength="6"></div>{% endif %}
+<div><label>Roll number</label><input name="roll_no" value="{{ r.roll_no if r else '' }}" required></div>
+<div><label>Department</label><select name="dept_id">{% for d in depts %}<option value="{{ d.id }}" {{ 'selected' if r and r.dept_id|string==d.id|string }}>{{ d.code }} – {{ d.name }}</option>{% endfor %}</select></div>
+<div><label>Semester</label><select name="semester">{% for i in range(1,9) %}<option {{ 'selected' if r and r.semester|string==i|string }}>{{ i }}</option>{% endfor %}</select></div>
+<div><label>Parent account</label><select name="parent_id"><option value="">— none —</option>{% for p in parents %}<option value="{{ p.id }}" {{ 'selected' if r and r.parent_id|string==p.id|string }}>{{ p.full_name }} ({{ p.username }})</option>{% endfor %}</select></div>
+<div><label>Admission year</label><input type="number" name="admission_year" value="{{ r.admission_year if r else '' }}"></div>
+<div><label>Date of birth</label><input type="date" name="dob" value="{{ r.dob if r else '' }}"></div>
+<div><label>Gender</label><select name="gender">{% for g_ in ['Male','Female','Other'] %}<option {{ 'selected' if r and r.gender==g_ }}>{{ g_ }}</option>{% endfor %}</select></div>
+<div><label>Email</label><input type="email" name="email" value="{{ r.email if r and r.email else '' }}"></div><div><label>Phone</label><input name="phone" value="{{ r.phone if r and r.phone else '' }}"></div>
+{% if sid %}<div><label>Account</label><select name="active"><option value="1">Active</option><option value="0">Inactive (cannot log in)</option></select></div>{% endif %}
+<div style="grid-column:1/-1"><label>Address</label><input name="address" value="{{ r.address if r and r.address else '' }}"></div></div>
+<p style="margin-top:1rem"><button class="btn">Save</button> <a class="btn plain" href="{{ url_for('admin.students') }}">Cancel</a></p></form>
+{% if sid %}<form method="post" action="{{ url_for('admin.reset_password', uid=sid) }}" class="card" style="display:flex;gap:.6rem;align-items:flex-end">{{ m.csrf() }}<div><label>Reset password to</label><input name="password" type="password" minlength="6" required></div><button class="btn ghost">Reset</button></form>{% endif %}{% endblock %}

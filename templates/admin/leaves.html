@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Leave requests{% endblock %}
+{% block content %}<div class="page-head"><h1>Leave requests</h1></div>
+<div class="card"><div class="table-wrap"><table><tr><th>Student</th><th>From</th><th>To</th><th>Reason</th><th>Status</th><th></th></tr>
+{% for l in rows %}<tr><td>{{ l.roll_no }} · {{ l.full_name }}</td><td>{{ l.from_date }}</td><td>{{ l.to_date }}</td><td>{{ l.reason }}</td><td>{{ m.status_pill(l.status) }}</td>
+<td>{% if l.status=='Pending' %}<form method="post" class="inline">{{ m.csrf() }}<input type="hidden" name="id" value="{{ l.id }}"><button name="decision" value="Approved" class="btn sm">Approve</button> <button name="decision" value="Rejected" class="btn sm danger">Reject</button></form>{% endif %}</td></tr>{% else %}<tr><td colspan="6" class="muted">No requests.</td></tr>{% endfor %}</table></div></div>{% endblock %}

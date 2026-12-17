@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Assignments{% endblock %}
+{% block content %}<div class="page-head"><h1>Assignments</h1></div>
+<div class="card"><h2>Post a new assignment</h2><form method="post">{{ m.csrf() }}<div class="form-grid">
+<div><label>Course</label><select name="course_id">{% for c in courses %}<option value="{{ c.id }}">{{ c.code }} – {{ c.name }}</option>{% endfor %}</select></div>
+<div><label>Title</label><input name="title" required></div><div><label>Due date</label><input type="date" name="due_date" min="{{ today }}" required></div>
+<div style="grid-column:1/-1"><label>Description</label><textarea name="description" rows="2"></textarea></div></div><p><button class="btn">Post</button></p></form></div>
+<div class="card"><div class="table-wrap"><table><tr><th>Title</th><th>Course</th><th>Due</th><th></th></tr>
+{% for a in rows %}<tr><td><b>{{ a.title }}</b><br><span class="small muted">{{ a.description }}</span></td><td>{{ a.course }}</td><td>{{ a.due_date }}</td>
+<td><form method="post" class="inline">{{ m.csrf() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ a.id }}"><button class="btn sm danger" onclick="return confirm('Delete?')">Delete</button></form></td></tr>{% endfor %}</table></div></div>{% endblock %}

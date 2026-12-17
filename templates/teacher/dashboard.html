@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Hello, {{ g.user.full_name }}</h1><p>{{ day }} · {{ today }}</p></div></div>
+<div class="grid g4" style="margin-bottom:1rem">{{ m.stat('My courses', courses|length) }}{{ m.stat('Students taught', n_students) }}{{ m.stat('Classes today', today_classes|length) }}{{ m.stat('Students below ' ~ min_att ~ '% attendance', low, 'warn' if low else 'good') }}</div>
+<div class="grid g2">{{ m.chart(chart) }}
+<div class="card"><h2>Today's classes</h2>{% for t in today_classes %}<p style="margin:.4rem 0"><b>{{ t.start_time }}–{{ t.end_time }}</b> · {{ t.course }} <span class="muted">({{ t.room }})</span></p>{% else %}<p class="muted">No classes scheduled today.</p>{% endfor %}
+<h2 style="margin-top:1rem">Assignments due soon</h2>{% for a in upcoming %}<p style="margin:.3rem 0">{{ a.title }} <span class="muted">· {{ a.course }} · {{ a.due_date }}</span></p>{% else %}<p class="muted">None.</p>{% endfor %}</div></div>
+<div class="card"><h2>Quick actions</h2><a class="btn" href="{{ url_for('teacher.attendance') }}">Mark attendance</a> <a class="btn ghost" href="{{ url_for('teacher.marks') }}">Enter marks</a> <a class="btn ghost" href="{{ url_for('teacher.assignments') }}">Post assignment</a></div>
+<div class="card"><h2>Notices for faculty</h2>{% for n in notices %}<div class="notice"><h3>{{ n.title }}</h3><p>{{ n.body }}</p><div class="small muted">{{ n.posted_on[:10] }}</div></div>{% else %}<p class="muted">None.</p>{% endfor %}</div>
+{% endblock %}

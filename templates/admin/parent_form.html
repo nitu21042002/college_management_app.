@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Parent{% endblock %}
+{% block content %}<div class="page-head"><h1>{{ 'Edit parent' if pid else 'Add parent' }}</h1></div>
+<form method="post" class="card">{{ m.csrf() }}<div class="form-grid">
+<div><label>Full name</label><input name="full_name" value="{{ r.full_name if r else '' }}" required></div>
+{% if not pid %}<div><label>Username</label><input name="username" required></div><div><label>Password (default parent123)</label><input name="password" type="password" minlength="6"></div>{% endif %}
+<div><label>Occupation</label><input name="occupation" value="{{ r.occupation if r and r.occupation else '' }}"></div>
+<div><label>Email</label><input type="email" name="email" value="{{ r.email if r and r.email else '' }}"></div><div><label>Phone</label><input name="phone" value="{{ r.phone if r and r.phone else '' }}"></div>
+{% if pid %}<div><label>Account</label><select name="active"><option value="1">Active</option><option value="0">Inactive</option></select></div>{% endif %}
+<div style="grid-column:1/-1"><label>Address</label><input name="address" value="{{ r.address if r and r.address else '' }}"></div></div>
+<p class="small muted">To link children, open the student's Edit page and choose this parent.</p>
+<p><button class="btn">Save</button> <a class="btn plain" href="{{ url_for('admin.parents') }}">Cancel</a></p></form>
+{% if pid %}<form method="post" action="{{ url_for('admin.reset_password', uid=pid) }}" class="card" style="display:flex;gap:.6rem;align-items:flex-end">{{ m.csrf() }}<div><label>Reset password to</label><input name="password" type="password" minlength="6" required></div><button class="btn ghost">Reset</button></form>{% endif %}{% endblock %}

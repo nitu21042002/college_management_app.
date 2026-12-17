@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Teachers{% endblock %}
+{% block content %}<div class="page-head"><h1>Teachers</h1><a class="btn" href="{{ url_for('admin.teacher_form') }}">+ Add teacher</a></div>
+<div class="card"><div class="table-wrap"><table><tr><th>Name</th><th>Username</th><th>Dept</th><th>Designation</th><th>Contact</th><th class="num">Courses</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.full_name }}{% if not r.active %} <span class="pill">Inactive</span>{% endif %}</td><td>{{ r.username }}</td><td>{{ r.dept }}</td><td>{{ r.designation }}</td><td class="small">{{ r.email }}<br>{{ r.phone }}</td><td class="num">{{ r.n_courses }}</td>
+<td class="right"><a class="btn sm ghost" href="{{ url_for('admin.teacher_form', tid=r.id) }}">Edit</a>
+<form class="inline" method="post" action="{{ url_for('admin.user_delete', uid=r.id) }}">{{ m.csrf() }}<button class="btn sm danger" onclick="return confirm('Delete {{ r.full_name }}? Their courses become unassigned.')">Delete</button></form></td></tr>{% endfor %}</table></div></div>{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Teacher{% endblock %}
+{% block content %}<div class="page-head"><h1>{{ 'Edit teacher' if tid else 'Add teacher' }}</h1></div>
+<form method="post" class="card">{{ m.csrf() }}<div class="form-grid">
+<div><label>Full name</label><input name="full_name" value="{{ r.full_name if r else '' }}" required></div>
+{% if not tid %}<div><label>Username</label><input name="username" required></div><div><label>Password (default teacher123)</label><input name="password" type="password" minlength="6"></div>{% endif %}
+<div><label>Department</label><select name="dept_id">{% for d in depts %}<option value="{{ d.id }}" {{ 'selected' if r and r.dept_id|string==d.id|string }}>{{ d.code }} – {{ d.name }}</option>{% endfor %}</select></div>
+<div><label>Designation</label><input name="designation" value="{{ r.designation if r and r.designation else '' }}"></div><div><label>Qualification</label><input name="qualification" value="{{ r.qualification if r and r.qualification else '' }}"></div>
+<div><label>Email</label><input type="email" name="email" value="{{ r.email if r and r.email else '' }}"></div><div><label>Phone</label><input name="phone" value="{{ r.phone if r and r.phone else '' }}"></div>
+{% if tid %}<div><label>Account</label><select name="active"><option value="1">Active</option><option value="0">Inactive</option></select></div>{% endif %}</div>
+<p style="margin-top:1rem"><button class="btn">Save</button> <a class="btn plain" href="{{ url_for('admin.teachers') }}">Cancel</a></p></form>
+{% if tid %}<form method="post" action="{{ url_for('admin.reset_password', uid=tid) }}" class="card" style="display:flex;gap:.6rem;align-items:flex-end">{{ m.csrf() }}<div><label>Reset password to</label><input name="password" type="password" minlength="6" required></div><button class="btn ghost">Reset</button></form>{% endif %}{% endblock %}

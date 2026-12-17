@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Teacher remarks{% endblock %}
+{% block content %}{% include "portal/_switch.html" %}
+<div class="page-head"><div><h1>Teacher remarks</h1><p>{{ stu.full_name }}</p></div></div>
+{% for r in rows %}<div class="card"><p style="margin:0">{{ m.status_pill(r.category) }} {{ r.remark }}</p><div class="small muted">{{ r.teacher }} · {{ r.created_on[:10] }}</div></div>{% else %}<div class="card muted">No remarks yet.</div>{% endfor %}
+{% endblock %}

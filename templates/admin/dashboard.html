@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Dashboard{% endblock %}
+{% block content %}<div class="page-head"><div><h1>Administration dashboard</h1><p>College overview · {{ today }}</p></div></div>
+<div class="grid g4" style="margin-bottom:1rem">{{ m.stat('Students', s.students) }}{{ m.stat('Teachers', s.teachers) }}{{ m.stat('Parents', s.parents) }}{{ m.stat('Courses', s.courses) }}
+{{ m.stat('Average attendance', s.avg_att ~ '%') }}{{ m.stat('Below ' ~ min_att ~ '% attendance', s.low_att, 'warn' if s.low_att else 'good') }}
+{{ m.stat('Fees collected', inr(s.collected), 'good') }}{{ m.stat('Fees pending', inr(s.pending), 'warn') }}</div>
+{% if s.pending_leaves %}<div class="flash warning">{{ s.pending_leaves }} leave request(s) awaiting approval. <a href="{{ url_for('admin.leaves') }}">Review</a></div>{% endif %}
+<div class="grid g2">{{ m.chart(chart_dept) }}{{ m.chart(chart_fees) }}</div><div class="grid g2">{{ m.chart(chart_grades) }}{{ m.chart(chart_scatter) }}</div>
+<div class="card"><h2>Recent notices</h2>{% for n in notices %}<div class="notice"><h3>{{ n.title }}</h3><p>{{ n.body }}</p><div class="small muted">{{ n.posted_on[:10] }} · {{ n.audience }}</div></div>{% endfor %}</div>{% endblock %}

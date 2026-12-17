@@ -1,0 +1,6 @@
+{% macro stat(label, value, cls='') %}<div class="stat {{ cls }}"><div class="v">{{ value }}</div><div class="l">{{ label }}</div></div>{% endmacro %}
+{% macro chart(src, title='') %}<div class="card chart">{% if title %}<h2>{{ title }}</h2>{% endif %}<img src="{{ src }}" alt="{{ title or 'chart' }}"></div>{% endmacro %}
+{% macro bar(pct) %}<div class="progress {{ 'low' if pct is not none and pct < min_att else '' }}" title="{{ pct }}%"><i style="width:{{ pct or 0 }}%"></i></div>{% endmacro %}
+{% macro csrf() %}<input type="hidden" name="_csrf" value="{{ csrf_token() }}">{% endmacro %}
+{% macro status_pill(s) %}<span class="pill {{ {'Present':'ok','Approved':'ok','Positive':'ok','Late':'warn','Pending':'warn','General':'info','Absent':'bad','Rejected':'bad','Concern':'bad'}.get(s,'') }}">{{ s }}</span>{% endmacro %}
+{% macro grade_pill(g) %}<span class="pill {{ 'bad' if g=='F' else ('ok' if g in ('O','A+','A') else 'info') }}">{{ g }}</span>{% endmacro %}

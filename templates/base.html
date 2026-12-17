@@ -1,0 +1,33 @@
+{% import "macros.html" as m with context %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Dashboard{% endblock %} · {{ college_name }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">{{ college_name }}<small>{{ role }} portal</small></div>
+    {% for ep, label in nav %}
+      <a href="{{ url_for(role ~ '.' ~ ep) }}" class="{{ 'active' if request.endpoint and request.endpoint.startswith(role ~ '.' ~ ep.rstrip('s')) else '' }}">{{ label }}</a>
+    {% endfor %}
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <div>{% block topleft %}{% endblock %}</div>
+      <div class="who">
+        <span>{{ g.user.full_name }} <span class="pill info">{{ role }}</span></span>
+        <a href="{{ url_for('auth.profile') }}">Profile</a>
+        <form method="post" action="{{ url_for('auth.logout') }}" class="inline">{{ m.csrf() }}<button class="btn sm plain">Log out</button></form>
+      </div>
+    </div>
+    <main class="content">
+      {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</div>
+</body>
+</html>

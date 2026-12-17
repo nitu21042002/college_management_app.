@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Students{% endblock %}
+{% block content %}<div class="page-head"><div><h1>Students</h1><p>{{ rows|length }} record(s)</p></div><a class="btn" href="{{ url_for('admin.student_form') }}">+ Add student</a></div>
+<form class="filters card" method="get"><div><label>Search name / roll no</label><input name="q" value="{{ q }}"></div>
+<div><label>Department</label><select name="dept"><option value="">All</option>{% for d in depts %}<option value="{{ d.id }}" {{ 'selected' if d.id==dept }}>{{ d.code }}</option>{% endfor %}</select></div>
+<div><label>Semester</label><select name="sem"><option value="">All</option>{% for i in range(1,9) %}<option {{ 'selected' if i==sem }}>{{ i }}</option>{% endfor %}</select></div><button class="btn">Filter</button></form>
+<div class="card"><div class="table-wrap"><table><tr><th>Roll no</th><th>Name</th><th>Dept</th><th>Sem</th><th>Parent</th><th>Status</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.roll_no }}</td><td><a href="{{ url_for('admin.student_view', sid=r.user_id) }}">{{ r.full_name }}</a></td><td>{{ r.dept }}</td><td>{{ r.semester }}</td><td>{{ r.parent or '–' }}</td>
+<td>{{ '<span class="pill ok">Active</span>'|safe if r.active else '<span class="pill">Inactive</span>'|safe }}</td>
+<td class="right"><a class="btn sm ghost" href="{{ url_for('admin.student_form', sid=r.user_id) }}">Edit</a>
+<form class="inline" method="post" action="{{ url_for('admin.user_delete', uid=r.user_id) }}">{{ m.csrf() }}<button class="btn sm danger" onclick="return confirm('Delete {{ r.full_name }} and ALL their records?')">Delete</button></form></td></tr>{% endfor %}</table></div></div>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Attendance{% endblock %}
+{% block content %}<div class="page-head"><div><h1>Mark attendance</h1><p>Select a course and date, then save. Existing entries are loaded and can be corrected.</p></div></div>
+<form method="get" class="filters card"><div><label>Course</label><select name="course_id" onchange="this.form.submit()">{% for x in courses %}<option value="{{ x.id }}" {{ 'selected' if c and x.id==c.id }}>{{ x.code }} – {{ x.name }}</option>{% endfor %}</select></div>
+<div><label>Date</label><input type="date" name="date" value="{{ d }}" max="{{ today }}" onchange="this.form.submit()"></div><button class="btn ghost">Load</button></form>
+{% if c %}<form method="post">{{ m.csrf() }}<input type="hidden" name="course_id" value="{{ c.id }}"><input type="hidden" name="date" value="{{ d }}">
+<div class="card"><p><button type="button" class="btn sm ghost" onclick="document.querySelectorAll('input[value=Present]').forEach(i=>i.checked=true)">Mark all present</button></p>
+<div class="table-wrap"><table><tr><th>Roll no</th><th>Student</th><th>Present</th><th>Late</th><th>Absent</th></tr>
+{% for s in studs %}{% set cur = existing.get(s.user_id, 'Present') %}<tr><td>{{ s.roll_no }}</td><td>{{ s.full_name }}</td>
+{% for st in ['Present','Late','Absent'] %}<td><input type="radio" style="width:auto" name="s{{ s.user_id }}" value="{{ st }}" {{ 'checked' if cur==st }}></td>{% endfor %}</tr>{% endfor %}</table></div>
+<p style="margin-top:1rem"><button class="btn">Save attendance</button></p></div></form>{% else %}<div class="card muted">No course assigned to you.</div>{% endif %}{% endblock %}

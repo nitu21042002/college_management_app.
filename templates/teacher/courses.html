@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}My courses{% endblock %}
+{% block content %}<div class="page-head"><h1>My courses</h1></div>
+<div class="grid g3">{% for c in courses %}<div class="card"><h2>{{ c.name }}</h2><p class="muted">{{ c.code }} · {{ c.dept }} · Semester {{ c.semester }} · {{ c.credits }} credits</p>
+<a class="btn sm" href="{{ url_for('teacher.course', cid=c.id) }}">Analytics</a> <a class="btn sm ghost" href="{{ url_for('teacher.attendance', course_id=c.id) }}">Attendance</a> <a class="btn sm ghost" href="{{ url_for('teacher.marks', course_id=c.id) }}">Marks</a></div>{% else %}<div class="card muted">No courses assigned yet.</div>{% endfor %}</div>{% endblock %}

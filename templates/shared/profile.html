@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Profile{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>My profile</h1><p>{{ g.user.full_name }} · username <b>{{ g.user.username }}</b> · {{ role }}</p></div></div>
+<div class="grid g2">
+<div class="card"><h2>Contact details</h2><form method="post">{{ m.csrf() }}<input type="hidden" name="action" value="contact">
+ <p><label>Email</label><input type="email" name="email" value="{{ g.user.email or '' }}"></p>
+ <p><label>Phone</label><input name="phone" value="{{ g.user.phone or '' }}"></p><button class="btn">Save</button></form></div>
+<div class="card"><h2>Change password</h2><form method="post">{{ m.csrf() }}<input type="hidden" name="action" value="password">
+ <p><label>Current password</label><input type="password" name="old_password" required></p>
+ <p><label>New password (min 6)</label><input type="password" name="new_password" required minlength="6"></p>
+ <p><label>Confirm new password</label><input type="password" name="confirm_password" required></p><button class="btn">Change password</button></form></div>
+</div>{% endblock %}

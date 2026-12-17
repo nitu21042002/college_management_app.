@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Notices{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Notice board</h1><p>Announcements from the college and faculty.</p></div></div>
+{% if can_post %}
+<div class="card no-print"><h2>Publish a notice</h2>
+<form method="post">{{ m.csrf() }}<div class="form-grid">
+ <div><label>Title</label><input name="title" required maxlength="120"></div>
+ <div><label>Audience</label><select name="audience">{% for a in audiences %}<option value="{{ a }}">{{ 'Everyone' if a=='all' else a|capitalize ~ 's' }}</option>{% endfor %}</select></div>
+ <div style="grid-column:1/-1"><label>Message</label><textarea name="body" rows="3" required></textarea></div></div>
+ <p><button class="btn">Publish</button></p></form></div>
+{% endif %}
+{% for n in rows %}
+<div class="card notice"><div style="display:flex;justify-content:space-between;gap:1rem"><h3>{{ n.title }}</h3>
+ <span><span class="pill info">{{ 'Everyone' if n.audience=='all' else n.audience|capitalize ~ 's' }}</span>
+ {% if can_delete %}<form class="inline" method="post">{{ m.csrf() }}<input type="hidden" name="action" value="delete"><input type="hidden" name="id" value="{{ n.id }}"><button class="btn sm danger" onclick="return confirm('Delete this notice?')">Delete</button></form>{% endif %}</span></div>
+ <p>{{ n.body }}</p><div class="small muted">{{ n.author or 'Administration' }} · {{ n.posted_on[:10] }}</div></div>
+{% else %}<div class="card muted">No notices yet.</div>{% endfor %}
+{% endblock %}

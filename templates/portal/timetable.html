@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Timetable{% endblock %}
+{% block content %}{% include "portal/_switch.html" %}
+<div class="page-head"><div><h1>Weekly timetable</h1><p>{{ stu.dept_code }} · Semester {{ stu.semester }}</p></div></div>
+<div class="card"><div class="table-wrap"><table class="tt"><tr>{% for d in days %}<th>{{ d }}</th>{% endfor %}</tr><tr>
+{% for d in days %}<td>{% for s in grid[d] %}<div class="slot"><b>{{ s.start_time }}–{{ s.end_time }}</b><br>{{ s.course }}<br><span class="muted">{{ s.room }} · {{ s.teacher }}</span></div>{% endfor %}</td>{% endfor %}</tr></table></div></div>
+{% endblock %}

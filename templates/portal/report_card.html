@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Report card{% endblock %}
+{% block content %}{% include "portal/_switch.html" %}
+<div class="report"><div class="page-head no-print"><h1>Report card</h1><button class="btn" onclick="window.print()">Print / save as PDF</button></div>
+<div class="card"><div style="text-align:center"><h1>{{ college_name }}</h1><p class="muted">Semester Report Card</p></div>
+<table style="margin:1rem 0"><tr><th>Name</th><td>{{ stu.full_name }}</td><th>Roll No.</th><td>{{ stu.roll_no }}</td></tr>
+<tr><th>Department</th><td>{{ stu.dept_name }}</td><th>Semester</th><td>{{ stu.semester }}</td></tr>
+<tr><th>Parent / Guardian</th><td>{{ stu.parent_name or '–' }}</td><th>Attendance</th><td>{{ summary.overall_attendance }}%</td></tr></table>
+<table><tr><th>Course</th><th class="num">Credits</th>{% for e, mx in exams %}<th class="num">{{ e }} /{{ mx }}</th>{% endfor %}<th class="num">Total</th><th>Grade</th></tr>
+{% for r in rows %}<tr><td>{{ r.course }}</td><td class="num">{{ r.credits }}</td>{% for e, mx in exams %}<td class="num">{{ '%g'|format(r.per_exam[e]) if r.per_exam[e] is not none else '–' }}</td>{% endfor %}<td class="num">{{ '%g'|format(r.marks) }}</td><td>{{ r.grade }}</td></tr>{% endfor %}</table>
+<p style="margin-top:1rem"><b>SGPA:</b> {{ summary.sgpa }} &nbsp; <b>Average:</b> {{ summary.avg_pct }}% &nbsp; <b>Result:</b> {{ 'PASS' if rows and rows|selectattr('grade','equalto','F')|list|length == 0 else 'NEEDS ATTENTION' }}</p>
+{% if remarks %}<h3>Teacher remarks</h3>{% for r in remarks %}<p class="small">• {{ r.remark }} <span class="muted">— {{ r.teacher }}</span></p>{% endfor %}{% endif %}</div></div>
+{% endblock %}

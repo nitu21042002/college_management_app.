@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Leave{% endblock %}
+{% block content %}{% include "portal/_switch.html" %}
+<div class="page-head"><div><h1>Leave requests</h1><p>{{ stu.full_name }}</p></div></div>
+<div class="card no-print"><h2>Apply for leave</h2><form method="post">{{ m.csrf() }}<div class="form-grid">
+<div><label>From</label><input type="date" name="from_date" min="{{ today }}" required></div><div><label>To</label><input type="date" name="to_date" min="{{ today }}" required></div>
+<div style="grid-column:1/-1"><label>Reason</label><textarea name="reason" rows="2" required></textarea></div></div><p><button class="btn">Submit request</button></p></form></div>
+<div class="card"><div class="table-wrap"><table><tr><th>Applied</th><th>From</th><th>To</th><th>Reason</th><th>Status</th></tr>
+{% for l in rows %}<tr><td>{{ l.applied_on[:10] }}</td><td>{{ l.from_date }}</td><td>{{ l.to_date }}</td><td>{{ l.reason }}</td><td>{{ m.status_pill(l.status) }}</td></tr>{% else %}<tr><td colspan="5" class="muted">No requests yet.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Timetable{% endblock %}
+{% block content %}<div class="page-head"><h1>My weekly timetable</h1></div>
+<div class="card"><div class="table-wrap"><table class="tt"><tr>{% for d in days %}<th>{{ d }}</th>{% endfor %}</tr><tr>
+{% for d in days %}<td>{% for s in grid[d] %}<div class="slot"><b>{{ s.start_time }}–{{ s.end_time }}</b><br>{{ s.course }}<br><span class="muted">{{ s.dept }} Sem {{ s.semester }} · {{ s.room }}</span></div>{% endfor %}</td>{% endfor %}</tr></table></div></div>{% endblock %}

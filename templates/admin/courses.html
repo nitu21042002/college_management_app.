@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Courses{% endblock %}
+{% block content %}<div class="page-head"><h1>Courses</h1></div>
+<div class="card"><h2>Add course</h2><form method="post">{{ m.csrf() }}<div class="form-grid">
+<div><label>Code</label><input name="code" required placeholder="CSE305"></div><div><label>Name</label><input name="name" required></div>
+<div><label>Department</label><select name="dept_id">{% for d in depts %}<option value="{{ d.id }}">{{ d.code }}</option>{% endfor %}</select></div>
+<div><label>Semester</label><select name="semester">{% for i in range(1,9) %}<option>{{ i }}</option>{% endfor %}</select></div><div><label>Credits</label><input type="number" name="credits" value="3" min="1" max="8"></div>
+<div><label>Teacher</label><select name="teacher_id"><option value="">— unassigned —</option>{% for t in teachers %}<option value="{{ t.id }}">{{ t.full_name }}</option>{% endfor %}</select></div></div><p><button class="btn">Add course</button></p></form></div>
+<div class="card"><div class="table-wrap"><table><tr><th>Code</th><th>Course</th><th>Dept</th><th>Sem</th><th class="num">Credits</th><th class="num">Students</th><th>Teacher</th><th></th></tr>
+{% for c in rows %}<tr><td>{{ c.code }}</td><td>{{ c.name }}</td><td>{{ c.dept }}</td><td>{{ c.semester }}</td><td class="num">{{ c.credits }}</td><td class="num">{{ c.n_students }}</td>
+<td><form method="post" action="{{ url_for('admin.course_assign', cid=c.id) }}" style="display:flex;gap:.3rem">{{ m.csrf() }}<select name="teacher_id" style="min-width:170px"><option value="">— unassigned —</option>{% for t in teachers %}<option value="{{ t.id }}" {{ 'selected' if t.id==c.teacher_id }}>{{ t.full_name }}</option>{% endfor %}</select><button class="btn sm ghost">Assign</button></form></td>
+<td><form class="inline" method="post" action="{{ url_for('admin.course_delete', cid=c.id) }}">{{ m.csrf() }}<button class="btn sm danger" onclick="return confirm('Delete course and its marks/attendance?')">Delete</button></form></td></tr>{% endfor %}</table></div></div>{% endblock %}

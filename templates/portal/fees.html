@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Fees{% endblock %}
+{% block content %}{% include "portal/_switch.html" %}
+<div class="page-head"><div><h1>Fees</h1><p>{{ stu.full_name }}</p></div></div>
+<div class="grid g3" style="margin-bottom:1rem">{{ m.stat('Total', inr(summary.fee_total)) }}{{ m.stat('Paid', inr(summary.fee_paid), 'good') }}{{ m.stat('Balance due', inr(summary.fee_due), 'warn' if summary.fee_due>0 else 'good') }}</div>
+<div class="card"><div class="table-wrap"><table><tr><th>Description</th><th>Due date</th><th class="num">Amount</th><th class="num">Paid</th><th class="num">Balance</th><th>Status</th><th class="no-print">Pay</th></tr>
+{% for f in rows %}{% set bal = f.amount - f.paid %}<tr><td>{{ f.description }}</td><td>{{ f.due_date }}</td><td class="num">{{ inr(f.amount) }}</td><td class="num">{{ inr(f.paid) }}</td><td class="num">{{ inr(bal) }}</td>
+<td>{% if bal <= 0 %}<span class="pill ok">Paid</span>{% elif f.due_date < today %}<span class="pill bad">Overdue</span>{% else %}<span class="pill warn">Pending</span>{% endif %}</td>
+<td class="no-print">{% if bal > 0 %}<form method="post" class="inline" style="display:flex;gap:.3rem">{{ m.csrf() }}<input type="hidden" name="fee_id" value="{{ f.id }}"><input type="number" name="amount" min="1" max="{{ bal|int }}" value="{{ bal|int }}" style="width:90px"><button class="btn sm">Pay</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+<p class="small muted">Payments here are a demo — no real payment gateway is connected.</p></div>
+{% endblock %}

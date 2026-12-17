@@ -1,0 +1,4 @@
+{% if kids and kids|length > 1 %}
+<div class="child-switch no-print" style="margin-bottom:1rem"><span class="muted small">Viewing child:</span>
+{% for k in kids %}<a class="{{ 'on' if k.user_id==sid }}" href="{{ request.path }}?child={{ k.user_id }}">{{ k.full_name }}</a>{% endfor %}</div>
+{% endif %}

@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Parents{% endblock %}
+{% block content %}<div class="page-head"><h1>Parents</h1><a class="btn" href="{{ url_for('admin.parent_form') }}">+ Add parent</a></div>
+<div class="card"><div class="table-wrap"><table><tr><th>Name</th><th>Username</th><th>Children</th><th>Contact</th><th></th></tr>
+{% for r in rows %}<tr><td>{{ r.full_name }}</td><td>{{ r.username }}</td><td>{{ r.children or '—' }}</td><td class="small">{{ r.email }}<br>{{ r.phone }}</td>
+<td class="right"><a class="btn sm ghost" href="{{ url_for('admin.parent_form', pid=r.id) }}">Edit</a>
+<form class="inline" method="post" action="{{ url_for('admin.user_delete', uid=r.id) }}">{{ m.csrf() }}<button class="btn sm danger" onclick="return confirm('Delete this parent account? Students stay, unlinked.')">Delete</button></form></td></tr>{% endfor %}</table></div></div>{% endblock %}

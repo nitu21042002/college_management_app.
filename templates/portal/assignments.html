@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Assignments{% endblock %}
+{% block content %}{% include "portal/_switch.html" %}
+<div class="page-head"><div><h1>Assignments</h1></div></div>
+<div class="card"><div class="table-wrap"><table><tr><th>Title</th><th>Course</th><th>Teacher</th><th>Due</th><th>Status</th></tr>
+{% for a in rows %}<tr><td><b>{{ a.title }}</b><br><span class="small muted">{{ a.description }}</span></td><td>{{ a.course }}</td><td>{{ a.teacher }}</td><td>{{ a.due_date }}</td>
+<td>{% if a.due_date < today %}<span class="pill">Closed</span>{% else %}<span class="pill warn">Open</span>{% endif %}</td></tr>{% else %}<tr><td colspan="5" class="muted">No assignments.</td></tr>{% endfor %}</table></div></div>
+{% endblock %}

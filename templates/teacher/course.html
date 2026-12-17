@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}{{ c.name }}{% endblock %}
+{% block content %}<div class="page-head"><div><h1>{{ c.name }}</h1><p>{{ c.code }} · {{ c.dept }} · Semester {{ c.semester }}</p></div>
+<a class="btn ghost" href="{{ url_for('teacher.export_course', cid=c.id) }}">Download marks (CSV)</a></div>
+<div class="grid g2">{{ m.chart(chart_marks) }}{{ m.chart(chart_box) }}</div>{{ m.chart(chart_att) }}
+<div class="card"><h2>Students</h2><div class="table-wrap"><table><tr><th>Roll no</th><th>Name</th><th>Attendance</th><th class="num">Score %</th><th>Grade</th></tr>
+{% for r in rows %}<tr><td>{{ r.roll_no }}</td><td>{{ r.full_name }}</td><td>{% if r.att is not none %}{{ m.bar(r.att) }}<span class="small">{{ r.att }}%</span>{% else %}–{% endif %}</td>
+<td class="num">{{ r.pct if r.pct is not none else '–' }}</td><td>{% if r.grade %}{{ m.grade_pill(r.grade) }}{% endif %}</td></tr>{% endfor %}</table></div></div>{% endblock %}

@@ -1,0 +1,44 @@
+{% import "macros.html" as m with context %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #eef2f7; font-family: system-ui, Arial, sans-serif; }
+  .card { background: #fff; width: 100%; max-width: 360px; margin: 20px; padding: 28px; border-radius: 12px; box-shadow: 0 8px 30px rgba(0,0,0,.12); }
+  .card h1 { margin: 0 0 16px; font-size: 24px; text-align: center; }
+  .roles { display: flex; gap: 6px; margin-bottom: 16px; }
+  .roles a { flex: 1; text-align: center; padding: 8px 0; border-radius: 8px; text-decoration: none; background: #f0f0ed; color: #52514e; font-size: 13px; text-transform: capitalize; }
+  .roles a.on { background: #2a78d6; color: #fff; font-weight: 600; }
+  .card label { display: block; margin-bottom: 4px; font-size: 13px; color: #52514e; }
+  .card input[name=username], .card input[name=password] { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #d8d7d0; border-radius: 8px; font-size: 15px; }
+  .card button { width: 100%; padding: 11px; border: 0; border-radius: 8px; background: #2a78d6; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+  .hint { margin-top: 14px; text-align: center; font-size: 12px; color: #6b6a66; }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Sign in</h1>
+    {% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}
+    <div class="roles">
+      {% for r in roles %}<a href="{{ url_for('auth.login', role=r) }}" class="{{ 'on' if r==chosen }}">{{ r }}</a>{% endfor %}
+    </div>
+    <form method="post">
+      {{ m.csrf() }}
+      <input type="hidden" name="role" value="{{ chosen }}">
+      <p><label>Username</label><input name="username" required autofocus autocomplete="username"></p>
+      <p><label>Password</label><input name="password" type="password" required autocomplete="current-password"></p>
+      <button>Sign in as {{ chosen }}</button>
+    </form>
+    <div class="hint">
+      {% if chosen=='admin' %}admin / admin123
+      {% elif chosen=='teacher' %}teacher1 / teacher123
+      {% elif chosen=='student' %}student1 / student123
+      {% else %}parent1 / parent123{% endif %}
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Results{% endblock %}
+{% block content %}{% include "portal/_switch.html" %}
+<div class="page-head"><div><h1>Results</h1><p>{{ stu.full_name }} · SGPA <b>{{ summary.sgpa }}</b> · average {{ summary.avg_pct }}%</p></div>
+<a class="btn ghost no-print" href="{{ url_for(portal ~ '.report_card') }}">Printable report card</a></div>
+{{ m.chart(chart_marks) }}
+<div class="card"><div class="table-wrap"><table><tr><th>Course</th>{% for e, mx in exams %}<th class="num">{{ e }} /{{ mx }}</th>{% endfor %}<th class="num">Total /100</th><th>Grade</th></tr>
+{% for r in rows %}<tr><td>{{ r.course }}</td>{% for e, mx in exams %}<td class="num">{{ '%g'|format(r.per_exam[e]) if r.per_exam[e] is not none else '–' }}</td>{% endfor %}
+<td class="num"><b>{{ '%g'|format(r.marks) }}</b></td><td>{{ m.grade_pill(r.grade) }}</td></tr>{% else %}<tr><td colspan="9" class="muted">No marks yet.</td></tr>{% endfor %}</table></div>
+<p class="small muted">Grading: O ≥90, A+ ≥80, A ≥70, B ≥60, C ≥50, P ≥40, F below 40.</p></div>
+{% endblock %}

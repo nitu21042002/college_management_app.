@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}{{ s.full_name }}{% endblock %}
+{% block content %}<div class="page-head"><div><h1>{{ s.full_name }}</h1><p>{{ s.roll_no }} · {{ s.dept_name }} · Sem {{ s.semester }} · Parent: {{ s.parent_name or '–' }}</p></div><a class="btn ghost" href="{{ url_for('admin.student_form', sid=s.user_id) }}">Edit</a></div>
+<div class="grid g4" style="margin-bottom:1rem">{{ m.stat('Attendance', summary.overall_attendance ~ '%', 'warn' if summary.overall_attendance < min_att else 'good') }}{{ m.stat('Average score', summary.avg_pct ~ '%') }}{{ m.stat('SGPA', summary.sgpa) }}{{ m.stat('Fees due', inr(summary.fee_due), 'warn' if summary.fee_due>0 else 'good') }}</div>
+<div class="grid g2">{{ m.chart(chart_att) }}{{ m.chart(chart_marks) }}</div>
+<div class="card"><h2>Results</h2><div class="table-wrap"><table><tr><th>Course</th>{% for e, mx in exams %}<th class="num">{{ e }}</th>{% endfor %}<th class="num">Total</th><th>Grade</th></tr>
+{% for r in rows %}<tr><td>{{ r.course }}</td>{% for e, mx in exams %}<td class="num">{{ '%g'|format(r.per_exam[e]) if r.per_exam[e] is not none else '–' }}</td>{% endfor %}<td class="num">{{ '%g'|format(r.marks) }}</td><td>{{ m.grade_pill(r.grade) }}</td></tr>{% endfor %}</table></div></div>{% endblock %}

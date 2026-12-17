@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% import "macros.html" as m with context %}{% block title %}Students{% endblock %}
+{% block content %}<div class="page-head"><div><h1>Students & remarks</h1><p>Remarks you add are visible to the student and their parent.</p></div></div>
+<div class="card"><div class="table-wrap"><table><tr><th>Roll no</th><th>Name</th><th>Dept / Sem</th><th class="num">Attendance</th><th>Parent</th><th>Add remark</th></tr>
+{% for s in studs %}<tr><td>{{ s.roll_no }}</td><td>{{ s.full_name }}</td><td>{{ s.dept }} / {{ s.semester }}</td>
+<td class="num">{% set p = pct.get(s.user_id) %}{% if p is not none %}<span class="pill {{ 'bad' if p < min_att else 'ok' }}">{{ p }}%</span>{% else %}–{% endif %}</td>
+<td>{{ s.parent or '–' }}<br><span class="small muted">{{ s.parent_phone or '' }}</span></td>
+<td><form method="post" style="display:flex;gap:.3rem">{{ m.csrf() }}<input type="hidden" name="student_id" value="{{ s.user_id }}"><select name="category" style="width:105px"><option>General</option><option>Positive</option><option>Concern</option></select><input name="remark" placeholder="Write a remark…" required style="min-width:160px"><button class="btn sm">Add</button></form></td></tr>{% endfor %}</table></div></div>
+<div class="card"><h2>Your recent remarks</h2>{% for r in remarks %}<p style="margin:.3rem 0">{{ m.status_pill(r.category) }} <b>{{ r.student }}</b>: {{ r.remark }} <span class="small muted">{{ r.created_on[:10] }}</span></p>{% else %}<p class="muted">None yet.</p>{% endfor %}</div>{% endblock %}
